@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/router.dart';
 import '../../core/format.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -482,6 +483,21 @@ class _AccountEditScreenState extends ConsumerState<AccountEditScreen> {
                     ? null
                     : l.invalidAmount,
               ),
+              if (widget.accountId != null)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.tune),
+                    label: Text(l.correctBalance),
+                    onPressed: () async {
+                      await context.push(Routes.balanceCheck(widget.accountId));
+                      // A correction counts as use: the currency locks.
+                      final bool used =
+                          await ref.read(accountRepositoryProvider).isUsed(widget.accountId!);
+                      if (mounted) setState(() => _used = used);
+                    },
+                  ),
+                ),
               const SizedBox(height: AppSpacing.lg),
               _DesignSection(
                 preview: _previewAccount(),

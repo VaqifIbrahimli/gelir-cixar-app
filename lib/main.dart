@@ -9,10 +9,13 @@ import 'app.dart';
 import 'core/platform_window.dart';
 import 'core/prefs.dart';
 import 'core/share_files.dart';
+import 'features/accounts/monthly_check.dart';
 import 'features/lock/lock_back_interceptor.dart';
 import 'features/lock/lock_controller.dart';
 import 'features/onboarding/onboarding_controller.dart';
 import 'features/settings/rate_sync_controller.dart';
+import 'features/settings/settings_controller.dart';
+import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,6 +51,11 @@ Future<void> main() async {
   AppLifecycleListener(
     onResume: () => unawaited(container.read(rateSyncProvider.notifier).refreshIfStale()),
   );
+
+  // Re-arm the monthly balance reminder (in the current language).
+  unawaited(container.read(monthlyCheckProvider.notifier).schedule(
+        lookupAppLocalizations(container.read(settingsProvider).locale),
+      ));
 
   runApp(
     UncontrolledProviderScope(

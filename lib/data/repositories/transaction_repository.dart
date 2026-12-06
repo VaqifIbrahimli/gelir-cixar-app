@@ -271,6 +271,9 @@ GROUP BY a.currency, t.type
   /// can never disagree.
   Future<int> insert(TransactionsCompanion c) {
     final TxType? type = c.type.present ? c.type.value : null;
+    if (type != null && type.isAdjustment) {
+      throw ArgumentError('balance corrections are created by AccountRepository.setBalance');
+    }
     if (type == null || type.isHoldingMove || (c.holdingId.present && c.holdingId.value != null)) {
       throw ArgumentError('holding moves are created by HoldingRepository.move');
     }
@@ -285,6 +288,9 @@ GROUP BY a.currency, t.type
         if (old == null) return;
         if (old.type.isHoldingMove || tx.type.isHoldingMove || tx.holdingId != null) {
           throw ArgumentError('holding moves are edited through HoldingRepository');
+        }
+        if (old.type.isAdjustment || tx.type.isAdjustment) {
+          throw ArgumentError('balance corrections are not edited');
         }
         // A row saved on its own leaves its link group: the partner (the
         // bonus loss of a transfer) is removed so the pair never disagrees.

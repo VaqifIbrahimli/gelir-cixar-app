@@ -660,5 +660,20 @@
       }
     }
   },
-  "exportColTransportMode": "Transport mode"
+  "exportColTransportMode": "Transport mode",
+  "balanceAdjustment": "Balance correction",
+  "correctBalance": "Correct balance",
+  "checkBalances": "Check balances",
+  "balanceCheckSubtitle": "Enter what your accounts really hold",
+  "balanceCheckHint": "Enter what is really there right now. The difference is not counted as income or expense.",
+  "balanceInApp": "In the app: {amount}",
+  "newBalance": "New balance",
+  "newBalanceIs": "new balance {amount}",
+  "balancesUpdated": "Balance updated",
+  "balancesUnchanged": "Nothing changed",
+  "monthlyCheck": "Monthly balance check",
+  "monthlyCheckSubtitle": "A reminder on the 1st of every month",
+  "monthlyCheckNotificationTitle": "A new month has started",
+  "monthlyCheckNotificationBody": "Check the amounts on your accounts.",
+  "monthlyCheckSkip": "Skip this month"
 }

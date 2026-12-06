@@ -30,6 +30,11 @@ class AccountsScreen extends ConsumerWidget {
         title: Text(l.accounts),
         actions: <Widget>[
           IconButton(
+            tooltip: l.checkBalances,
+            icon: const Icon(Icons.tune),
+            onPressed: () => context.push(Routes.balanceCheck()),
+          ),
+          IconButton(
             tooltip: l.addAccount,
             icon: const Icon(Icons.add),
             onPressed: () => context.push(Routes.newAccount),

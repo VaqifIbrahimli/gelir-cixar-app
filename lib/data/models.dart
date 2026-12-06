@@ -77,7 +77,7 @@ class TxDetails {
         TxType.transfer => '${account.name} → ${toAccount?.name ?? '?'}',
         TxType.toHolding => '${account.name} → ${holding?.name ?? '?'}',
         TxType.fromHolding => '${holding?.name ?? '?'} → ${account.name}',
-        TxType.income || TxType.expense => null,
+        TxType.income || TxType.expense || TxType.adjustUp || TxType.adjustDown => null,
       };
 }
 
@@ -338,7 +338,10 @@ class CategoryTotal {
 /// Income / expense of one calendar month (AZN minor units).
 @immutable
 class MonthTotals {
-  const MonthTotals(this.month, this.totals);
+  const MonthTotals(this.month, this.totals, {this.adjustment = 0});
+
+  /// Net balance corrections of the month in AZN (not income or expense).
+  final int adjustment;
 
   /// First day of the month.
   final DateTime month;

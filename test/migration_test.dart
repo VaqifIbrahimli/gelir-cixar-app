@@ -55,9 +55,9 @@ void main() {
 
   test('upgrades to v3 and keeps the data', () async {
     // The upgrade runs on to the latest schema (v4 since v1.2).
-    expect(db.schemaVersion, 4);
+    expect(db.schemaVersion, 5);
     final QueryRow v = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(v.data.values.single, 4);
+    expect(v.data.values.single, 5);
 
     final MoneyTx tx = (await db.select(db.transactions).get()).single;
     expect(tx.amount, 1250);

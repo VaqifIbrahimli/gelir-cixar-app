@@ -177,6 +177,7 @@ String txTypeLabel(AppLocalizations l, TxType t) => switch (t) {
       TxType.transfer => l.txTypeTransfer,
       TxType.toHolding => l.txTypeToHolding,
       TxType.fromHolding => l.txTypeFromHolding,
+      TxType.adjustUp || TxType.adjustDown => l.balanceAdjustment,
     };
 
 /// Semantic colour for a transaction type.
@@ -187,6 +188,7 @@ Color txTypeColor(BuildContext context, TxType t) {
     TxType.expense => c.expense,
     TxType.transfer => c.transfer,
     TxType.toHolding || TxType.fromHolding => c.holding,
+    TxType.adjustUp || TxType.adjustDown => c.transfer,
   };
 }
 

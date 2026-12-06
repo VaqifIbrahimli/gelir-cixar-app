@@ -27,7 +27,7 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'gelir_cixar'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5; // 5: balance corrections (new TxType names only)
 
   /// Seeded defaults; a v2 rate that differs from these was typed by the user.
   static const Map<String, double> defaultRates = <String, double>{

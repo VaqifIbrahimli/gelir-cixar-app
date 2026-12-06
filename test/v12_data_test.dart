@@ -54,7 +54,7 @@ void main() {
       final AppDatabase db = AppDatabase(NativeDatabase.memory(setup: (raw) => _seedV3(raw)));
       addTearDown(db.close);
 
-      expect((await db.customSelect('PRAGMA user_version').getSingle()).data.values.single, 4);
+      expect((await db.customSelect('PRAGMA user_version').getSingle()).data.values.single, 5);
       expect(await _cols(db, 'accounts'),
           containsAll(<String>['card_design_id', 'card_image_path', 'card_last4', 'bonus_rate_percent']));
       expect(await _cols(db, 'categories'), contains('special_kind'));
@@ -104,7 +104,7 @@ void main() {
       expect(cats.where((TxCategory c) => c.isSystem), hasLength(1), reason: 'no second system category');
       expect(cats.where((TxCategory c) => c.isTransport).map((TxCategory c) => c.id), <int>[1],
           reason: 'an existing transport choice is kept');
-      expect((await db.customSelect('PRAGMA user_version').getSingle()).data.values.single, 4);
+      expect((await db.customSelect('PRAGMA user_version').getSingle()).data.values.single, 5);
     });
 
     test('a failure inside the v4 step rolls everything back, and a retry succeeds', () async {
@@ -523,7 +523,7 @@ void main() {
       final BackupExport export = await backup.export(appVersion: 'test');
       expect(export.skippedImages, 0);
       final Map<String, dynamic> root = jsonDecode(export.json) as Map<String, dynamic>;
-      expect(root['schemaVersion'], 4);
+      expect(root['schemaVersion'], 5);
       expect((root['cardImages'] as List<dynamic>).single['name'], photo);
 
       // Restore into a fresh database with an empty photo folder.

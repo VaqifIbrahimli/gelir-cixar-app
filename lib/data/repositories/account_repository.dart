@@ -8,22 +8,58 @@ class AccountRepository {
 
   final AppDatabase _db;
 
-  // Balance = initial + incomes − expenses − outgoing transfers
+  // Balance = base + incomes − expenses − outgoing transfers
   //           + incoming transfers (toAmount ?? amount)
   //           − moves into holdings + moves out of holdings.
+  // Base is the latest balance correction (`x.to_amount`) and then only rows
+  // after it count; without one it is the initial balance and every row.
   // `amount` of a holding move is always in the account's currency.
+  static const String _after =
+      '(x.id IS NULL OR t.date > x.date OR (t.date = x.date AND t.id > x.id))';
+
   static const String _balanceSql = '''
 SELECT a.*,
-  a.initial_balance
+  COALESCE(x.to_amount, a.initial_balance)
   + COALESCE((SELECT SUM(t.amount) FROM transactions t
-              WHERE t.account_id = a.id AND t.type IN ('income', 'fromHolding')), 0)
+              WHERE t.account_id = a.id AND t.type IN ('income', 'fromHolding')
+                AND $_after), 0)
   - COALESCE((SELECT SUM(t.amount) FROM transactions t
-              WHERE t.account_id = a.id AND t.type IN ('expense', 'transfer', 'toHolding')), 0)
+              WHERE t.account_id = a.id AND t.type IN ('expense', 'transfer', 'toHolding')
+                AND $_after), 0)
   + COALESCE((SELECT SUM(COALESCE(t.to_amount, t.amount)) FROM transactions t
-              WHERE t.to_account_id = a.id AND t.type = 'transfer'), 0)
+              WHERE t.to_account_id = a.id AND t.type = 'transfer'
+                AND $_after), 0)
   AS balance
 FROM accounts a
+LEFT JOIN transactions x ON x.id = (
+  SELECT y.id FROM transactions y
+  WHERE y.account_id = a.id AND y.type IN ('adjustUp', 'adjustDown')
+  ORDER BY y.date DESC, y.id DESC LIMIT 1)
 ''';
+
+  Future<int> balanceOf(int accountId) async {
+    final QueryRow row = await _db.customSelect(
+      '$_balanceSql WHERE a.id = ?',
+      variables: <Variable<Object>>[Variable<int>(accountId)],
+    ).getSingle();
+    return row.read<int>('balance');
+  }
+
+  /// Records that the account really holds [balance] now. Returns false (and
+  /// writes nothing) when it already does.
+  Future<bool> setBalance(int accountId, int balance, {DateTime? at}) =>
+      _db.transaction(() async {
+        final int diff = balance - await balanceOf(accountId);
+        if (diff == 0) return false;
+        await _db.into(_db.transactions).insert(TransactionsCompanion.insert(
+              type: diff > 0 ? TxType.adjustUp : TxType.adjustDown,
+              accountId: accountId,
+              amount: diff.abs(),
+              toAmount: Value<int?>(balance),
+              date: at ?? DateTime.now(),
+            ));
+        return true;
+      });
 
   /// Accounts with live balances. Archived ones are included only when
   /// [includeArchived] is true.

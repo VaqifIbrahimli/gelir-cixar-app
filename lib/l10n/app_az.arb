@@ -1042,5 +1042,22 @@
       }
     }
   },
-  "exportColTransportMode": "Nəqliyyat növü"
+  "exportColTransportMode": "Nəqliyyat növü",
+  "balanceAdjustment": "Balans düzəlişi",
+  "correctBalance": "Balansı düzəlt",
+  "checkBalances": "Balansları yoxla",
+  "balanceCheckSubtitle": "Kartda həqiqətdə nə qədər olduğunu yazın",
+  "balanceCheckHint": "Hazırda həqiqətdə nə qədər olduğunu yazın. Fərq gəlir və xərc statistikasına düşməyəcək.",
+  "balanceInApp": "Tətbiqdə: {amount}",
+  "@balanceInApp": {"placeholders": {"amount": {"type": "String"}}},
+  "newBalance": "Yeni balans",
+  "newBalanceIs": "yeni balans {amount}",
+  "@newBalanceIs": {"placeholders": {"amount": {"type": "String"}}},
+  "balancesUpdated": "Balans yeniləndi",
+  "balancesUnchanged": "Balans dəyişmədi",
+  "monthlyCheck": "Aylıq balans yoxlaması",
+  "monthlyCheckSubtitle": "Hər ayın 1-i xatırlatma",
+  "monthlyCheckNotificationTitle": "Yeni ay başladı",
+  "monthlyCheckNotificationBody": "Kartlarınızdakı məbləğləri yoxlayın.",
+  "monthlyCheckSkip": "Bu ay keç"
 }

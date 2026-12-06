@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../data/enums.dart';
 import '../features/accounts/account_edit_screen.dart';
+import '../features/accounts/balance_check_screen.dart';
 import '../features/accounts/accounts_screen.dart';
 import '../features/budgets/budgets_screen.dart';
 import '../features/categories/categories_screen.dart';
@@ -52,6 +53,9 @@ abstract final class Routes {
   static String newCategory(CategoryType type) =>
       '/categories/new?type=${type.name}';
   static String editCategory(int id) => '/categories/$id';
+
+  static String balanceCheck([int? accountId]) =>
+      accountId == null ? '/balance-check' : '/balance-check?account=$accountId';
 
   static String newTransaction([TxType type = TxType.expense, int? accountId]) =>
       '/transaction/new?type=${type.name}${accountId == null ? '' : '&account=$accountId'}';
@@ -119,7 +123,7 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
         path: '/transaction/new',
         pageBuilder: (BuildContext context, GoRouterState state) {
           final TxType type = TxType.values.firstWhere(
-            (TxType t) => t.name == state.uri.queryParameters['type'],
+            (TxType t) => !t.isAdjustment && t.name == state.uri.queryParameters['type'],
             orElse: () => TxType.expense,
           );
           return _slideUp(
@@ -163,6 +167,13 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/balance-check',
+        builder: (BuildContext context, GoRouterState state) => BalanceCheckScreen(
+          accountId: int.tryParse(state.uri.queryParameters['account'] ?? ''),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

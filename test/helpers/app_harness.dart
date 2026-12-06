@@ -27,6 +27,19 @@ class FakeNotifications implements NotificationService {
   @override
   Future<bool> requestPermission() async => true;
 
+  bool monthlyCheckScheduled = false;
+
+  @override
+  Future<void> scheduleMonthlyCheck({
+    required String title,
+    required String body,
+    required String channelName,
+  }) async =>
+      monthlyCheckScheduled = true;
+
+  @override
+  Future<void> cancelMonthlyCheck() async => monthlyCheckScheduled = false;
+
   @override
   Future<void> showBudgetAlert({
     required int id,

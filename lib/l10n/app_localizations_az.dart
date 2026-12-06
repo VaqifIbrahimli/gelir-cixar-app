@@ -1771,4 +1771,55 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get exportColTransportMode => 'Nəqliyyat növü';
+
+  @override
+  String get balanceAdjustment => 'Balans düzəlişi';
+
+  @override
+  String get correctBalance => 'Balansı düzəlt';
+
+  @override
+  String get checkBalances => 'Balansları yoxla';
+
+  @override
+  String get balanceCheckSubtitle => 'Kartda həqiqətdə nə qədər olduğunu yazın';
+
+  @override
+  String get balanceCheckHint =>
+      'Hazırda həqiqətdə nə qədər olduğunu yazın. Fərq gəlir və xərc statistikasına düşməyəcək.';
+
+  @override
+  String balanceInApp(String amount) {
+    return 'Tətbiqdə: $amount';
+  }
+
+  @override
+  String get newBalance => 'Yeni balans';
+
+  @override
+  String newBalanceIs(String amount) {
+    return 'yeni balans $amount';
+  }
+
+  @override
+  String get balancesUpdated => 'Balans yeniləndi';
+
+  @override
+  String get balancesUnchanged => 'Balans dəyişmədi';
+
+  @override
+  String get monthlyCheck => 'Aylıq balans yoxlaması';
+
+  @override
+  String get monthlyCheckSubtitle => 'Hər ayın 1-i xatırlatma';
+
+  @override
+  String get monthlyCheckNotificationTitle => 'Yeni ay başladı';
+
+  @override
+  String get monthlyCheckNotificationBody =>
+      'Kartlarınızdakı məbləğləri yoxlayın.';
+
+  @override
+  String get monthlyCheckSkip => 'Bu ay keç';
 }

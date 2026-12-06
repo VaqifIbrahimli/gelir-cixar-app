@@ -33,6 +33,10 @@ abstract final class PrefKeys {
   /// v1.2: Budgets tab, Home card and alerts (default on).
   static const String budgetsEnabled = 'settings.budgetsEnabled';
 
+  /// v1.3: start-of-month balance check (default off) and the last month done.
+  static const String monthlyCheck = 'balance.monthlyCheck';
+  static const String monthlyCheckedMonth = 'balance.checkedMonth';
+
   static const String lockEnabled = 'lock.enabled';
   static const String biometricEnabled = 'lock.biometric';
   static const String lockOnboarded = 'lock.onboarded';

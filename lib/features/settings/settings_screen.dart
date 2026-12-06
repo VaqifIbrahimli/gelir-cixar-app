@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/enums.dart';
 import '../../l10n/app_localizations.dart';
+import '../accounts/monthly_check.dart';
 import '../lock/lock_controller.dart';
 import '../lock/lock_timeout_tile.dart';
 import '../lock/pin_flow_screen.dart';
@@ -83,6 +84,19 @@ class SettingsScreen extends ConsumerWidget {
     // The permission prompt is a system dialog: keep the auto-lock quiet.
     final bool granted =
         await SystemDialogGuard.run(() => ref.read(notificationServiceProvider).requestPermission());
+    if (!granted) {
+      messenger.showSnackBar(SnackBar(content: Text(l.notificationsDenied)));
+    }
+  }
+
+  Future<void> _toggleMonthlyCheck(BuildContext context, WidgetRef ref, bool on) async {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final NotificationService notifications = ref.read(notificationServiceProvider);
+    await ref.read(monthlyCheckProvider.notifier).setEnabled(on, l);
+    if (!on) return;
+    await ref.read(settingsProvider.notifier).markNotificationPermissionAsked();
+    final bool granted = await SystemDialogGuard.run(notifications.requestPermission);
     if (!granted) {
       messenger.showSnackBar(SnackBar(content: Text(l.notificationsDenied)));
     }
@@ -201,6 +215,13 @@ class SettingsScreen extends ConsumerWidget {
             value: s.notificationsEnabled,
             onChanged: (bool v) => _toggleNotifications(context, ref, v),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.event_repeat),
+            title: Text(l.monthlyCheck),
+            subtitle: Text(l.monthlyCheckSubtitle),
+            value: ref.watch(monthlyCheckProvider).enabled,
+            onChanged: (bool v) => _toggleMonthlyCheck(context, ref, v),
+          ),
           SectionHeader(l.settingsSecurity),
           SwitchListTile(
             secondary: const Icon(Icons.lock_outline),
@@ -236,6 +257,13 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l.accounts),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.accounts),
+          ),
+          ListTile(
+            leading: const Icon(Icons.tune),
+            title: Text(l.checkBalances),
+            subtitle: Text(l.balanceCheckSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.balanceCheck()),
           ),
           ListTile(
             leading: const Icon(Icons.category_outlined),

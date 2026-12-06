@@ -63,7 +63,7 @@ GROUP BY t.category_id, a.currency
 SELECT strftime('%Y-%m', t.date, 'unixepoch', 'localtime') AS ym,
        a.currency AS currency, t.type AS type, SUM(t.amount) AS total
 FROM transactions t JOIN accounts a ON a.id = t.account_id
-WHERE t.type IN ('income', 'expense') AND t.date >= ?
+WHERE t.type IN ('income', 'expense', 'adjustUp', 'adjustDown') AND t.date >= ?
 GROUP BY ym, a.currency, t.type
 ''',
           variables: <Variable<Object>>[Variable<DateTime>(start)],
@@ -73,17 +73,24 @@ GROUP BY ym, a.currency, t.type
         .map((List<QueryRow> rows) {
       final Map<String, (int, int)> byMonth = <String, (int, int)>{};
       final String endKey = monthKey(end);
+      final Map<String, int> adjusted = <String, int>{};
       int netAfter = 0;
       for (final QueryRow r in rows) {
         final String ym = r.read<String>('ym');
         final int v = rates.toBase(r.read<int>('total'), r.read<String>('currency'));
-        final bool income = r.read<String>('type') == TxType.income.name;
+        final String type = r.read<String>('type');
+        final bool up = type == TxType.income.name || type == TxType.adjustUp.name;
         if (ym.compareTo(endKey) >= 0) {
-          netAfter += income ? v : -v;
+          netAfter += up ? v : -v;
+          continue;
+        }
+        // Corrections move the balance line but are not income or expense.
+        if (type == TxType.adjustUp.name || type == TxType.adjustDown.name) {
+          adjusted[ym] = (adjusted[ym] ?? 0) + (up ? v : -v);
           continue;
         }
         final (int i, int e) = byMonth[ym] ?? (0, 0);
-        byMonth[ym] = income ? (i + v, e) : (i, e + v);
+        byMonth[ym] = up ? (i + v, e) : (i, e + v);
       }
       return MonthlySeries(
         <MonthTotals>[
@@ -91,7 +98,8 @@ GROUP BY ym, a.currency, t.type
             () {
               final DateTime m = DateTime(start.year, start.month + k);
               final (int i, int e) = byMonth[monthKey(m)] ?? (0, 0);
-              return MonthTotals(m, PeriodTotals(income: i, expense: e));
+              return MonthTotals(m, PeriodTotals(income: i, expense: e),
+                  adjustment: adjusted[monthKey(m)] ?? 0);
             }(),
         ],
         netAfter,

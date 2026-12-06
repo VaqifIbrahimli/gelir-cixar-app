@@ -12,6 +12,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../accounts/monthly_check.dart';
 import '../settings/exchange_rates_screen.dart';
 import '../settings/rate_sync_controller.dart';
 import '../settings/settings_controller.dart';
@@ -149,6 +150,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               padding: EdgeInsets.only(bottom: AppSpacing.sm),
               sliver: SliverToBoxAdapter(child: StaggerIn(index: 0, child: HomeCardCarousel())),
             ),
+            if (ref.watch(monthlyCheckProvider).isDue(now)) section(const _MonthlyCheckCard(), 1),
             section(const MonthStrip(), 1),
             section(const WeekCard(), 1),
             // Budgets switched off: the card goes and the rest moves up.
@@ -221,6 +223,45 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             // Room for the floating navigation.
             SliverToBoxAdapter(child: SizedBox(height: AppNav.contentInset(context))),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown from the 1st of a month until the balances are checked or skipped.
+class _MonthlyCheckCard extends ConsumerWidget {
+  const _MonthlyCheckCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: AppSpacing.card,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Text(l.monthlyCheckNotificationTitle, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l.monthlyCheckNotificationBody),
+            const SizedBox(height: AppSpacing.sm),
+            OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: AppSpacing.sm,
+              children: <Widget>[
+                TextButton(
+                  onPressed: () => ref.read(monthlyCheckProvider.notifier).markChecked(),
+                  child: Text(l.monthlyCheckSkip),
+                ),
+                FilledButton(
+                  onPressed: () => context.push(Routes.balanceCheck()),
+                  child: Text(l.checkBalances),
+                ),
+              ],
+            ),
           ],
         ),
       ),

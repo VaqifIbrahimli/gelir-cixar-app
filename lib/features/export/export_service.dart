@@ -79,6 +79,7 @@ class ExportInput {
         TxType.transfer => l.txTypeTransfer,
         TxType.toHolding => l.txTypeToHolding,
         TxType.fromHolding => l.txTypeFromHolding,
+        TxType.adjustUp || TxType.adjustDown => l.balanceAdjustment,
       };
 
   // En dash, not "→": the bundled Noto Sans has no U+2192 glyph for the PDF.
@@ -86,6 +87,7 @@ class ExportInput {
         TxType.transfer => '${t.account.name} – ${t.toAccount?.name ?? ''}',
         TxType.toHolding => '${t.account.name} – ${t.holding?.name ?? ''}',
         TxType.fromHolding => '${t.holding?.name ?? ''} – ${t.account.name}',
+        TxType.adjustUp || TxType.adjustDown => '${t.account.name} – ${l.balanceAdjustment}',
         TxType.income || TxType.expense => t.category?.localizedName(lang) ?? l.uncategorized,
       };
 
@@ -184,7 +186,7 @@ class ExportService {
           csvField(_isoDate(t.tx.date)),
           csvText(i.typeLabel(t.tx.type)),
           csvText(t.account.name),
-          csvText(t.tx.type.isMove ? '' : i.categoryLabel(t)),
+          csvText(t.tx.type.categoryType == null ? '' : i.categoryLabel(t)),
           csvField(_plain(t.tx.amount)),
           csvField(t.account.currency),
           csvField(_plain(i.azn(t))),
@@ -238,7 +240,7 @@ class ExportService {
         xl.DateCellValue(year: t.tx.date.year, month: t.tx.date.month, day: t.tx.date.day),
         xl.TextCellValue(i.typeLabel(t.tx.type)),
         xl.TextCellValue(t.account.name),
-        xl.TextCellValue(t.tx.type.isMove ? '' : i.categoryLabel(t)),
+        xl.TextCellValue(t.tx.type.categoryType == null ? '' : i.categoryLabel(t)),
         xl.DoubleCellValue(t.tx.amount / 100),
         xl.TextCellValue(t.account.currency),
         xl.DoubleCellValue(i.azn(t) / 100),

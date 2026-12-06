@@ -3133,6 +3133,96 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Nəqliyyat növü'**
   String get exportColTransportMode;
+
+  /// No description provided for @balanceAdjustment.
+  ///
+  /// In az, this message translates to:
+  /// **'Balans düzəlişi'**
+  String get balanceAdjustment;
+
+  /// No description provided for @correctBalance.
+  ///
+  /// In az, this message translates to:
+  /// **'Balansı düzəlt'**
+  String get correctBalance;
+
+  /// No description provided for @checkBalances.
+  ///
+  /// In az, this message translates to:
+  /// **'Balansları yoxla'**
+  String get checkBalances;
+
+  /// No description provided for @balanceCheckSubtitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kartda həqiqətdə nə qədər olduğunu yazın'**
+  String get balanceCheckSubtitle;
+
+  /// No description provided for @balanceCheckHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırda həqiqətdə nə qədər olduğunu yazın. Fərq gəlir və xərc statistikasına düşməyəcək.'**
+  String get balanceCheckHint;
+
+  /// No description provided for @balanceInApp.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiqdə: {amount}'**
+  String balanceInApp(String amount);
+
+  /// No description provided for @newBalance.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni balans'**
+  String get newBalance;
+
+  /// No description provided for @newBalanceIs.
+  ///
+  /// In az, this message translates to:
+  /// **'yeni balans {amount}'**
+  String newBalanceIs(String amount);
+
+  /// No description provided for @balancesUpdated.
+  ///
+  /// In az, this message translates to:
+  /// **'Balans yeniləndi'**
+  String get balancesUpdated;
+
+  /// No description provided for @balancesUnchanged.
+  ///
+  /// In az, this message translates to:
+  /// **'Balans dəyişmədi'**
+  String get balancesUnchanged;
+
+  /// No description provided for @monthlyCheck.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq balans yoxlaması'**
+  String get monthlyCheck;
+
+  /// No description provided for @monthlyCheckSubtitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər ayın 1-i xatırlatma'**
+  String get monthlyCheckSubtitle;
+
+  /// No description provided for @monthlyCheckNotificationTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni ay başladı'**
+  String get monthlyCheckNotificationTitle;
+
+  /// No description provided for @monthlyCheckNotificationBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Kartlarınızdakı məbləğləri yoxlayın.'**
+  String get monthlyCheckNotificationBody;
+
+  /// No description provided for @monthlyCheckSkip.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu ay keç'**
+  String get monthlyCheckSkip;
 }
 
 class _AppLocalizationsDelegate

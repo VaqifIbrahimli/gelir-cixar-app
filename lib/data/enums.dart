@@ -19,7 +19,11 @@ enum TransportMode { bus, metro, taxi, train, fuel, parking, bakuCard }
 
 /// [toHolding] / [fromHolding] move money between an account and a
 /// "Kənar yer" (holding). Like transfers they are never income or expense.
-enum TxType { income, expense, transfer, toHolding, fromHolding }
+///
+/// [adjustUp] / [adjustDown] (v1.3): the user typed what an account really
+/// holds. `toAmount` is that balance (an anchor: older rows no longer move
+/// it), `amount` the difference at that moment. Never income or expense.
+enum TxType { income, expense, transfer, toHolding, fromHolding, adjustUp, adjustDown }
 
 /// Where money held outside the spendable accounts sits.
 enum HoldingPlace { homeCash, person, bankDeposit, gold, other }
@@ -56,8 +60,15 @@ extension TxTypeX on TxType {
   CategoryType? get categoryType => switch (this) {
         TxType.income => CategoryType.income,
         TxType.expense => CategoryType.expense,
-        TxType.transfer || TxType.toHolding || TxType.fromHolding => null,
+        TxType.transfer ||
+        TxType.toHolding ||
+        TxType.fromHolding ||
+        TxType.adjustUp ||
+        TxType.adjustDown =>
+          null,
       };
+
+  bool get isAdjustment => this == TxType.adjustUp || this == TxType.adjustDown;
 
   /// Account-to-account or account-to-holding move (no income/expense).
   bool get isMove => this == TxType.transfer || isHoldingMove;

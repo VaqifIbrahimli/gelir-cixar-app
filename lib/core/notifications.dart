@@ -1,7 +1,15 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:timezone/timezone.dart' as tz;
 
-/// Local notifications (budget alerts). Lazily initialised on first use.
+/// The next 1st of a month at 10:00 local time, strictly after [now].
+DateTime nextMonthlyCheck(DateTime now) {
+  final DateTime thisMonth = DateTime(now.year, now.month, 1, 10);
+  return thisMonth.isAfter(now) ? thisMonth : DateTime(now.year, now.month + 1, 1, 10);
+}
+
+/// Local notifications (budget alerts, monthly balance check). Lazily
+/// initialised on first use.
 class NotificationService {
   NotificationService([FlutterLocalNotificationsPlugin? plugin])
       : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
@@ -10,6 +18,8 @@ class NotificationService {
   Future<bool>? _init;
 
   static const String _channelId = 'budget_alerts';
+  static const String _checkChannelId = 'balance_check';
+  static const int _checkId = 2000000001;
 
   Future<bool> _ensureInit() => _init ??= () async {
         try {
@@ -35,6 +45,41 @@ class NotificationService {
       return await _android?.requestNotificationsPermission() ?? false;
     } on Exception {
       return false;
+    }
+  }
+
+  /// Repeats on the 1st of every month. Inexact on purpose: it needs no
+  /// exact-alarm permission.
+  Future<void> scheduleMonthlyCheck({
+    required String title,
+    required String body,
+    required String channelName,
+  }) async {
+    if (!await _ensureInit()) return;
+    try {
+      await _plugin.zonedSchedule(
+        id: _checkId,
+        title: title,
+        body: body,
+        // As a UTC instant, so no time-zone database is needed.
+        scheduledDate: tz.TZDateTime.from(nextMonthlyCheck(DateTime.now()), tz.UTC),
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(_checkChannelId, channelName),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.dayOfMonthAndTime,
+      );
+    } on Exception {
+      // The Home card still asks for the check.
+    }
+  }
+
+  Future<void> cancelMonthlyCheck() async {
+    if (!await _ensureInit()) return;
+    try {
+      await _plugin.cancel(id: _checkId);
+    } on Exception {
+      // Nothing scheduled.
     }
   }
 

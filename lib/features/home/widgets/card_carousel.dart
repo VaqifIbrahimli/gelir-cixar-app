@@ -78,6 +78,11 @@ class _HomeCardCarouselState extends ConsumerState<HomeCardCarousel> {
               onTap: () => Navigator.of(ctx).pop('transfer'),
             ),
             ListTile(
+              leading: const Icon(Icons.tune),
+              title: Text(l.correctBalance),
+              onTap: () => Navigator.of(ctx).pop('balance'),
+            ),
+            ListTile(
               leading: const Icon(Icons.style_outlined),
               title: Text(l.cardChangeDesign),
               onTap: () => Navigator.of(ctx).pop('edit'),
@@ -97,6 +102,8 @@ class _HomeCardCarouselState extends ConsumerState<HomeCardCarousel> {
         context.push(Routes.newTransaction(TxType.expense, a.id));
       case 'transfer':
         context.push(Routes.newTransaction(TxType.transfer, a.id));
+      case 'balance':
+        context.push(Routes.balanceCheck(a.id));
       default:
         context.push(Routes.editAccount(a.id));
     }

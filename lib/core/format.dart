@@ -58,8 +58,8 @@ abstract final class Fmt {
   static String signed(int minor, String currency, TxType type, String lang) {
     final String s = _withCurrency(number(minor, lang), currency, lang);
     return switch (type) {
-      TxType.income => '+$thinSpace$s',
-      TxType.expense => '$minus$thinSpace$s',
+      TxType.income || TxType.adjustUp => '+$thinSpace$s',
+      TxType.expense || TxType.adjustDown => '$minus$thinSpace$s',
       TxType.transfer || TxType.toHolding || TxType.fromHolding => s,
     };
   }

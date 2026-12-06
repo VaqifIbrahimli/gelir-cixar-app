@@ -36,7 +36,17 @@ class TxTile extends ConsumerWidget {
 
     final Widget avatar;
     final String title;
-    if (type.isMove) {
+    if (type.isAdjustment) {
+      avatar = ExcludeSemantics(
+        child: Container(
+          width: AppSizes.categoryAvatar,
+          height: AppSizes.categoryAvatar,
+          decoration: BoxDecoration(color: colors.transferContainer, shape: BoxShape.circle),
+          child: Icon(Icons.tune, color: colors.transfer, size: 20),
+        ),
+      );
+      title = l.balanceAdjustment;
+    } else if (type.isMove) {
       avatar = ExcludeSemantics(
         child: Container(
           width: AppSizes.categoryAvatar,
@@ -69,6 +79,8 @@ class TxTile extends ConsumerWidget {
     final String subtitle;
     if (loss != null) {
       subtitle = l.sentSubtitle(Fmt.money(item.sentAmount, item.account.currency, lang));
+    } else if (type.isAdjustment) {
+      subtitle = '${item.account.name} · ${l.newBalanceIs(Fmt.money(item.tx.toAmount!, item.account.currency, lang))}';
     } else if (type.isMove) {
       subtitle = note.isEmpty ? txTypeLabel(l, type) : note;
     } else {

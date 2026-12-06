@@ -72,15 +72,20 @@ class TxDetailSheet extends ConsumerWidget {
     final String currency = item.account.currency;
     final ResolvedFares? fares = ref.watch(resolvedFaresProvider).value;
 
-    final String title = item.moveLabel ??
+    final bool adjustment = tx.type.isAdjustment;
+    final String title = (adjustment ? l.balanceAdjustment : item.moveLabel) ??
         item.category?.localizedName(lang) ??
         l.uncategorized;
-    final Widget avatar = item.tx.type.isMove || item.category == null
+    final Widget avatar = adjustment || item.tx.type.isMove || item.category == null
         ? Container(
             width: AppSizes.categoryAvatar,
             height: AppSizes.categoryAvatar,
             decoration: BoxDecoration(color: colors.transferContainer, shape: BoxShape.circle),
-            child: Icon(item.tx.type.isMove ? Icons.swap_horiz : Icons.help_outline, color: colors.transfer, size: 20),
+            child: Icon(
+              adjustment ? Icons.tune : (item.tx.type.isMove ? Icons.swap_horiz : Icons.help_outline),
+              color: colors.transfer,
+              size: 20,
+            ),
           )
         : CategoryAvatar.category(item.category!);
 
@@ -146,6 +151,7 @@ class TxDetailSheet extends ConsumerWidget {
               row(tx.type == TxType.toHolding ? l.fromAccount : l.toAccount, item.account.name)
             else
               row(l.account, item.account.name),
+            if (adjustment) row(l.newBalance, Fmt.money(tx.toAmount!, currency, lang)),
             if (loss != null) ...<Widget>[
               row(l.amountSent, Fmt.money(item.sentAmount, currency, lang)),
               row(l.amountReceived, Fmt.money(tx.amount, currency, lang)),
@@ -182,7 +188,7 @@ class TxDetailSheet extends ConsumerWidget {
                         },
                   child: Text(l.delete),
                 ),
-                if (!holdingMove)
+                if (!holdingMove && !adjustment)
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
                     onPressed: () {
@@ -191,6 +197,7 @@ class TxDetailSheet extends ConsumerWidget {
                     },
                     child: Text(l.duplicate),
                   ),
+                if (!adjustment)
                 FilledButton(
                   style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
                   onPressed: () {

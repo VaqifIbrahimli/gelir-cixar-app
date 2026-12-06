@@ -481,6 +481,13 @@ class BackupService {
         continue;
       }
       if (t.holdingId != null) bad('holding on ${t.type.name}');
+      if (t.type.isAdjustment) {
+        // Same shape AccountRepository.setBalance writes.
+        final int? balance = t.toAmount;
+        if (balance == null || balance.abs() > maxAmountMinor) bad('corrected balance');
+        if (t.toAccountId != null || t.categoryId != null || link != null) bad('correction fields');
+        continue;
+      }
       if (t.type == TxType.transfer) {
         final int? to = t.toAccountId;
         if (to == null || to == t.accountId || !accountIds.contains(to)) {

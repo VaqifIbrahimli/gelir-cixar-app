@@ -759,7 +759,7 @@ class _MonthlyCharts extends ConsumerWidget {
           int b = balanceNow - series.netAfter;
           for (int i = ms.length - 1; i >= 0; i--) {
             balances[i] = b;
-            b -= ms[i].totals.net;
+            b -= ms[i].totals.net + ms[i].adjustment;
           }
         }
         final double minB = balances.map(major).reduce(math.min);

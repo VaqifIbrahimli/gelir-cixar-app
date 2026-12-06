@@ -127,7 +127,8 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
     final bool duplicate = widget.duplicateOf != null;
     setState(() {
       _loading = false;
-      if (tx == null) {
+      // Balance corrections are only viewed or deleted, never edited here.
+      if (tx == null || tx.type.isAdjustment) {
         _notFound = true;
         return;
       }
@@ -716,6 +717,7 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
                           TxType.income => '+',
                           TxType.expense => Fmt.minus,
                           TxType.transfer || TxType.toHolding || TxType.fromHolding => '',
+                          TxType.adjustUp || TxType.adjustDown => '',
                         },
                         active: !_editingTo,
                         onTap: cross ? () => setState(() => _editingTo = false) : null,
@@ -1207,7 +1209,12 @@ class _TypeSelector extends StatelessWidget {
     final (Color bg, Color fg) = switch (type) {
       TxType.income => (c.incomeContainer, c.onIncomeContainer),
       TxType.expense => (c.expenseContainer, c.onExpenseContainer),
-      TxType.transfer || TxType.toHolding || TxType.fromHolding => (c.transferContainer, c.onTransferContainer),
+      TxType.transfer ||
+      TxType.toHolding ||
+      TxType.fromHolding ||
+      TxType.adjustUp ||
+      TxType.adjustDown =>
+        (c.transferContainer, c.onTransferContainer),
     };
     return SizedBox(
       width: double.infinity,

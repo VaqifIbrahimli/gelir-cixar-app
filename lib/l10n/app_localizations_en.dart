@@ -1795,4 +1795,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportColTransportMode => 'Transport mode';
+
+  @override
+  String get balanceAdjustment => 'Balance correction';
+
+  @override
+  String get correctBalance => 'Correct balance';
+
+  @override
+  String get checkBalances => 'Check balances';
+
+  @override
+  String get balanceCheckSubtitle => 'Enter what your accounts really hold';
+
+  @override
+  String get balanceCheckHint =>
+      'Enter what is really there right now. The difference is not counted as income or expense.';
+
+  @override
+  String balanceInApp(String amount) {
+    return 'In the app: $amount';
+  }
+
+  @override
+  String get newBalance => 'New balance';
+
+  @override
+  String newBalanceIs(String amount) {
+    return 'new balance $amount';
+  }
+
+  @override
+  String get balancesUpdated => 'Balance updated';
+
+  @override
+  String get balancesUnchanged => 'Nothing changed';
+
+  @override
+  String get monthlyCheck => 'Monthly balance check';
+
+  @override
+  String get monthlyCheckSubtitle => 'A reminder on the 1st of every month';
+
+  @override
+  String get monthlyCheckNotificationTitle => 'A new month has started';
+
+  @override
+  String get monthlyCheckNotificationBody =>
+      'Check the amounts on your accounts.';
+
+  @override
+  String get monthlyCheckSkip => 'Skip this month';
 }

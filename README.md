@@ -20,6 +20,7 @@ Quraşdırma: APK faylını telefonda açın, "naməlum mənbələrdən quraşd�
 - Bir neçə valyuta: AZN, USD, EUR, RUB, TRY
 - **Avtomatik məzənnə** AMB-dən (cbar.az) gəlir. İstəyə bağlıdır və standart olaraq söndürülüb. İstənilən məzənnəni əl ilə də dəyişmək olar.
 - **Kənar yerlər:** evdə saxlanan nağd pul, qohumda olan pul, bank depoziti və qızıl. Bunlar ümumi sərvətə daxil edilir.
+- **Balans düzəlişi:** kartda həqiqətdə nə qədər olduğunu yazırsınız, fərq gəlir-xərc statistikasına düşmür. İstəsəniz, hər ayın əvvəlində yoxlamağı xatırladır.
 - Kateqoriyalar və aylıq büdcələr. Büdcənin 80% və 100%-i dolanda xəbərdarlıq gəlir.
 - Hesabatlar: kateqoriyalar üzrə dairəvi qrafik, aylıq gəlir-xərc və balansın dəyişməsi
 - CSV, Excel və PDF formatında export, JSON ehtiyat nüsxə və bərpa
@@ -72,6 +73,7 @@ To install, open the APK on your phone, allow installing from unknown sources, a
 - Multiple currencies: AZN, USD, EUR, RUB, TRY
 - **Automatic exchange rates** from the Central Bank of Azerbaijan (cbar.az). This is optional and off by default. Any rate can still be set by hand.
 - **Money held elsewhere** ("Kənar yerlər"): cash at home, money with relatives, bank deposits and gold. It counts towards your net worth, but not towards your spendable balance.
+- **Balance correction:** enter what an account really holds; the difference is not counted as income or expense. An optional reminder asks you to check at the start of each month.
 - Categories and monthly budgets, with alerts at 80% and 100% of a budget
 - Reports: a pie chart by category, monthly income and expense, and the balance trend
 - Export to CSV, Excel and PDF, and full JSON backup and restore
