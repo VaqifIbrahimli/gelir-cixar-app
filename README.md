@@ -25,6 +25,7 @@ Quraşdırma: APK faylını telefonda açın, "naməlum mənbələrdən quraşd�
 - Hesabatlar: kateqoriyalar üzrə dairəvi qrafik, aylıq gəlir-xərc və balansın dəyişməsi
 - CSV, Excel və PDF formatında export, JSON ehtiyat nüsxə və bərpa
 - PIN və barmaq izi ilə kilid
+- **Bank bildirişlərindən təklif** (istəyə bağlı, standart olaraq söndürülüb): seçdiyiniz tətbiqlərin (bank, Google Wallet) bildirişləri "Təsdiq gözləyir" siyahısına düşür. Siz təsdiqləməsəniz heç nə yazılmır. Tanınmayan mətni kopyalamaq və paylaşmaq olar. Android 13+ telefonlarda APK ilə quraşdırılmış tətbiqə əvvəlcə "Məhdudlaşdırılmış ayarlara icazə ver" lazım ola bilər, Xiaomi-də isə batareya məhdudiyyətini götürmək lazımdır.
 - Azərbaycan və İngilis dili, açıq və tünd tema, Material You rəngləri
 
 ## Məxfilik
@@ -32,6 +33,7 @@ Quraşdırma: APK faylını telefonda açın, "naməlum mənbələrdən quraşd�
 - Bütün məlumatlar yalnız telefonda saxlanılır. Hesab, reklam və analitika yoxdur.
 - İnternet yalnız avtomatik məzənnə açıq olduqda işlədilir və yalnız `www.cbar.az` saytından məzənnə cədvəli yüklənir. Heç bir şəxsi məlumat göndərilmir.
 - Android-in avtomatik ehtiyat nüsxəsi söndürülüb, ekran görüntüsü standart olaraq qadağandır.
+- Bildiriş oxuma açıq olduqda Android tətbiqə "Bildiriş girişi" verir. Mətn yalnız sizin işarələdiyiniz tətbiqlərdən oxunur; digərlərinin yalnız adı yadda saxlanılır. OTP, 3-D Secure, parol və giriş kodu mesajları yazılmadan atılır, kart və hesab nömrələrinin yalnız son 4 rəqəmi qalır (süzgəc açar sözlərə əsaslanır). Bildirişlər yalnız telefonda saxlanılır (ən çoxu 100 ədəd, 30 gün), internetə göndərilmir və ehtiyat nüsxəyə düşmür. Funksiyanı söndürəndə hamısı silinir.
 
 ## Mənbədən yığmaq
 
@@ -78,6 +80,7 @@ To install, open the APK on your phone, allow installing from unknown sources, a
 - Reports: a pie chart by category, monthly income and expense, and the balance trend
 - Export to CSV, Excel and PDF, and full JSON backup and restore
 - PIN and fingerprint lock
+- **Suggestions from bank notifications** (optional, off by default): notifications of the apps you choose (bank, Google Wallet) go to a "Waiting for confirmation" list. Nothing is recorded until you confirm it. Unrecognised text can be copied or shared. On Android 13+ an app installed from an APK may first need "Allow restricted settings", and Xiaomi phones need battery restrictions lifted.
 - Azerbaijani and English interface, light and dark themes, Material You colours
 
 ### Privacy
@@ -85,6 +88,7 @@ To install, open the APK on your phone, allow installing from unknown sources, a
 - All data stays on the phone. There are no accounts, ads or analytics.
 - The internet is used only when automatic rates are turned on, and only to download the rate table from `www.cbar.az`. No personal data is sent.
 - Android auto-backup is turned off, and screenshots are blocked by default.
+- Reading notifications requires Android "Notification access". Text is read only from the apps you tick; for other apps only the name is remembered. One-time, 3-D Secure, password and login code messages are dropped before anything is written, and card and account numbers keep only their last 4 digits (the code filter looks at wording and number patterns; it is best effort, not a guarantee). Notifications stay on the phone (at most 100, for 30 days), are never sent over the network and are not part of backups. Turning the feature off deletes them all.
 
 ### Building from source
 

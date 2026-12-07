@@ -37,6 +37,10 @@ abstract final class PrefKeys {
   static const String monthlyCheck = 'balance.monthlyCheck';
   static const String monthlyCheckedMonth = 'balance.checkedMonth';
 
+  /// Bank-notification reading: package → default account id (JSON). The
+  /// switch and the notifications themselves live on the Android side.
+  static const String bankAccounts = 'bank.accounts';
+
   static const String lockEnabled = 'lock.enabled';
   static const String biometricEnabled = 'lock.biometric';
   static const String lockOnboarded = 'lock.onboarded';

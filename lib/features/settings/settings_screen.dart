@@ -11,6 +11,7 @@ import '../../core/widgets.dart';
 import '../../data/enums.dart';
 import '../../l10n/app_localizations.dart';
 import '../accounts/monthly_check.dart';
+import '../bank_notify/bank_controller.dart';
 import '../lock/lock_controller.dart';
 import '../lock/lock_timeout_tile.dart';
 import '../lock/pin_flow_screen.dart';
@@ -221,6 +222,15 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(l.monthlyCheckSubtitle),
             value: ref.watch(monthlyCheckProvider).enabled,
             onChanged: (bool v) => _toggleMonthlyCheck(context, ref, v),
+          ),
+          ListTile(
+            leading: const Icon(Icons.mark_chat_unread_outlined),
+            title: Text(l.bankNotifications),
+            subtitle: Text(l.bankNotificationsSubtitle),
+            trailing: ref.watch(bankProvider.select((BankState b) => b.enabled))
+                ? const Icon(Icons.check)
+                : const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.bankSettings),
           ),
           SectionHeader(l.settingsSecurity),
           SwitchListTile(

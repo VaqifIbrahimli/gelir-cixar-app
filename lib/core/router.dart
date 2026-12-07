@@ -6,6 +6,8 @@ import '../data/enums.dart';
 import '../features/accounts/account_edit_screen.dart';
 import '../features/accounts/balance_check_screen.dart';
 import '../features/accounts/accounts_screen.dart';
+import '../features/bank_notify/bank_pending_screen.dart';
+import '../features/bank_notify/bank_settings_screen.dart';
 import '../features/budgets/budgets_screen.dart';
 import '../features/categories/categories_screen.dart';
 import '../features/categories/category_edit_screen.dart';
@@ -39,6 +41,9 @@ abstract final class Routes {
   static const String appearance = '/appearance';
   static const String export = '/export';
   static const String transportFares = '/transport-fares';
+
+  static const String bankSettings = '/bank';
+  static const String bankPending = '/bank/pending';
 
   static const String holdings = '/holdings';
   static const String newHolding = '/holdings/new';
@@ -122,6 +127,7 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
         parentNavigatorKey: rootNavigatorKey,
         path: '/transaction/new',
         pageBuilder: (BuildContext context, GoRouterState state) {
+          final Object? extra = state.extra;
           final TxType type = TxType.values.firstWhere(
             (TxType t) => !t.isAdjustment && t.name == state.uri.queryParameters['type'],
             orElse: () => TxType.expense,
@@ -133,6 +139,7 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
               initialType: type,
               initialAccountId: int.tryParse(state.uri.queryParameters['account'] ?? ''),
               duplicateOf: int.tryParse(state.uri.queryParameters['duplicate'] ?? ''),
+              prefill: extra is TxPrefill ? extra : null,
             ),
           );
         },
@@ -228,6 +235,16 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: Routes.bankSettings,
+        builder: (_, _) => const BankSettingsScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: Routes.bankPending,
+        builder: (_, _) => const BankPendingScreen(),
       ),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

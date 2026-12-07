@@ -1822,4 +1822,130 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get monthlyCheckSkip => 'Bu ay keç';
+
+  @override
+  String get backupSaveToDevice => 'Telefonda saxla';
+
+  @override
+  String get backupSaveToDeviceSubtitle =>
+      'Qovluğu özünüz seçirsiniz, məsələn Yükləmələr';
+
+  @override
+  String get backupShare => 'Paylaş';
+
+  @override
+  String get backupSaved => 'Ehtiyat nüsxə yadda saxlandı';
+
+  @override
+  String get bankNotifications => 'Bank bildirişləri';
+
+  @override
+  String get bankNotificationsSubtitle => 'Bildirişdən əməliyyat təklifi';
+
+  @override
+  String get bankExplain =>
+      'Seçdiyiniz tətbiqlərin bildirişləri oxunur və əməliyyat kimi təklif olunur. Siz təsdiqləməsəniz heç nə yazılmır. Mətn yalnız telefonda qalır, internetə göndərilmir və ehtiyat nüsxəyə düşmür. OTP, 3-D Secure, parol və giriş kodu mesajları saxlanılmır, uzun nömrələrin yalnız son 4 rəqəmi qalır.';
+
+  @override
+  String get bankEnable => 'Bildirişləri oxu';
+
+  @override
+  String get bankAccessGranted => 'Bildiriş girişi verilib';
+
+  @override
+  String get bankAccessMissing => 'Bildiriş girişi verilməyib';
+
+  @override
+  String get bankOpenAccess => 'Sistemin \"Bildiriş girişi\" ayarını aç';
+
+  @override
+  String get bankRestrictedHelp =>
+      'Android 13 və yuxarıda APK-dan quraşdırılmış tətbiq üçün keçid boz ola bilər. Onda \"Tətbiq məlumatı\" səhifəsində ⋮ menyusundan \"Məhdudlaşdırılmış ayarlara icazə ver\" seçin, sonra girişi verin.';
+
+  @override
+  String get bankBatteryHelp =>
+      'Xiaomi və bəzi başqa telefonlarda bildirişlərin qaçmaması üçün tətbiqin batareya məhdudiyyətini götürün və \"Avtomatik başlama\"ya icazə verin.';
+
+  @override
+  String get bankOpenAppInfo => 'Tətbiq məlumatı';
+
+  @override
+  String get bankApps => 'Oxunan tətbiqlər';
+
+  @override
+  String get bankAppsHint =>
+      'Yalnız bank və ödəniş tətbiqlərini işarələyin. İşarələnməmiş tətbiqlərin mətni oxunmur.';
+
+  @override
+  String get bankAppsEmpty =>
+      'Siyahı hələ boşdur. Giriş verildikdən sonra bildiriş göndərən tətbiqlər burada görünəcək (yalnız adı). Bank tətbiqini işarələdikdən sonra gələn bildirişlər toplanacaq.';
+
+  @override
+  String get bankDefaultAccount => 'Standart hesab';
+
+  @override
+  String get bankAccountAuto => 'Avtomatik (kartın son 4 rəqəmi və valyuta)';
+
+  @override
+  String get bankTurnOffTitle => 'Oxuma söndürülsün?';
+
+  @override
+  String get bankTurnOffBody =>
+      'Gözləyən bildirişlər və tətbiq seçimi silinəcək. Sistem girişini ayrıca götürə bilərsiniz.';
+
+  @override
+  String get bankTurnOff => 'Söndür';
+
+  @override
+  String get bankPending => 'Təsdiq gözləyir';
+
+  @override
+  String get bankPendingEmpty => 'Gözləyən bildiriş yoxdur';
+
+  @override
+  String bankPendingCount(int count) {
+    return '$count bildiriş';
+  }
+
+  @override
+  String get bankUnrecognised => 'Məbləğ tanınmadı';
+
+  @override
+  String get bankNotTransaction => 'Əməliyyat deyil';
+
+  @override
+  String bankPossibleDouble(String app) {
+    return 'Ola bilsin, eyni ödənişdir: $app';
+  }
+
+  @override
+  String get bankCopy => 'Mətni kopyala';
+
+  @override
+  String get bankCopied => 'Kopyalandı';
+
+  @override
+  String get bankShare => 'Mətni paylaş';
+
+  @override
+  String get bankDismiss => 'Rədd et';
+
+  @override
+  String get bankChooseType => 'Gəlirdir, yoxsa xərc?';
+
+  @override
+  String get bankChooseIncoming => 'Bu pul haradandır?';
+
+  @override
+  String get bankOwnTransfer => 'Öz hesablarım arasında köçürmə';
+
+  @override
+  String bankAmountHint(String amount) {
+    return 'Bildirişdəki məbləğ: $amount';
+  }
+
+  @override
+  String bankCurrencyMismatch(String from, String to) {
+    return 'Valyuta fərqlidir: $from ≠ $to';
+  }
 }

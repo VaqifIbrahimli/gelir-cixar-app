@@ -13,11 +13,37 @@ import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../lock/system_dialog_guard.dart';
 
-/// Writes a JSON backup to the private cache, opens the share sheet and
-/// deletes the file again.
+enum _BackupTarget { save, share }
+
+/// Makes a JSON backup and either saves it where the user picks (system
+/// "save as" screen) or shares it. The shared copy lives in the private
+/// cache and is deleted again.
 Future<void> createBackup(BuildContext context, WidgetRef ref) async {
   final AppLocalizations l = AppLocalizations.of(context);
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+  final _BackupTarget? target = await showModalBottomSheet<_BackupTarget>(
+    context: context,
+    showDragHandle: true,
+    builder: (BuildContext ctx) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          ListTile(
+            leading: const Icon(Icons.save_alt),
+            title: Text(l.backupSaveToDevice),
+            subtitle: Text(l.backupSaveToDeviceSubtitle),
+            onTap: () => Navigator.of(ctx).pop(_BackupTarget.save),
+          ),
+          ListTile(
+            leading: const Icon(Icons.share_outlined),
+            title: Text(l.backupShare),
+            onTap: () => Navigator.of(ctx).pop(_BackupTarget.share),
+          ),
+        ],
+      ),
+    ),
+  );
+  if (target == null) return;
   File? file;
   try {
     final String version = await _version(ref);
@@ -30,7 +56,20 @@ Future<void> createBackup(BuildContext context, WidgetRef ref) async {
     final String stamp = '${monthKey(now).replaceAll('-', '')}'
         '${now.day.toString().padLeft(2, '0')}_'
         '${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}';
-    file = await ShareFiles.write('gelir_cixar_backup_$stamp.json', utf8.encode(json));
+    final String name = 'gelir_cixar_backup_$stamp.json';
+    if (target == _BackupTarget.save) {
+      final Uri? saved = await SystemDialogGuard.run(() => FilePicker.saveFile(
+            dialogTitle: l.backupSaveToDevice,
+            fileName: name,
+            mimeType: 'application/json',
+            bytes: utf8.encode(json),
+          ));
+      if (saved != null) {
+        messenger.showSnackBar(SnackBar(content: Text(l.backupSaved)));
+      }
+      return;
+    }
+    file = await ShareFiles.write(name, utf8.encode(json));
     final File shared = file;
     // The share sheet is a system dialog: keep the auto-lock quiet.
     await SystemDialogGuard.run(() => SharePlus.instance.share(ShareParams(

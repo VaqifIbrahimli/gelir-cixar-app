@@ -13,6 +13,7 @@ import 'package:gelir_cixar/core/app_info.dart';
 import 'package:gelir_cixar/core/notifications.dart';
 import 'package:gelir_cixar/core/prefs.dart';
 import 'package:gelir_cixar/data/providers.dart';
+import 'package:gelir_cixar/features/bank_notify/bank_bridge.dart';
 import 'package:gelir_cixar/features/shell/floating_nav.dart';
 import 'package:gelir_cixar/l10n/app_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -49,6 +50,47 @@ class FakeNotifications implements NotificationService {
     required String channelDescription,
   }) async =>
       shown.add(title);
+}
+
+/// In-memory stand-in for the Android side of bank-notification reading.
+class FakeBankBridge implements BankBridge {
+  bool enabled = false;
+  bool access = false;
+  final List<BankApp> appList = <BankApp>[];
+  final List<BankItem> queue = <BankItem>[];
+
+  @override
+  Future<BankStatus> status() async => (enabled: enabled, access: access);
+
+  @override
+  Future<void> setEnabled(bool on) async {
+    enabled = on;
+    if (!on) {
+      appList.clear();
+      queue.clear();
+    }
+  }
+
+  @override
+  Future<List<BankApp>> apps() async => List<BankApp>.of(appList);
+
+  @override
+  Future<void> setAllowed(String packageName, bool allowed) async {
+    final int i = appList.indexWhere((BankApp a) => a.packageName == packageName);
+    appList[i] = BankApp(packageName: packageName, label: appList[i].label, allowed: allowed);
+  }
+
+  @override
+  Future<List<BankItem>> items() async => List<BankItem>.of(queue);
+
+  @override
+  Future<void> remove(String id) async => queue.removeWhere((BankItem i) => i.id == id);
+
+  @override
+  Future<void> openAccessSettings() async {}
+
+  @override
+  Future<void> openAppSettings() async {}
 }
 
 class AppHarness {
@@ -101,6 +143,7 @@ Future<AppHarness> pumpApp(
   WidgetTester tester, {
   String lang = 'az',
   Map<String, Object> prefs = const <String, Object>{},
+  FakeBankBridge? bank,
 }) async {
   await initializeDateFormatting('az');
   await initializeDateFormatting('en');
@@ -125,6 +168,7 @@ Future<AppHarness> pumpApp(
       databaseProvider.overrideWithValue(db),
       sharedPreferencesProvider.overrideWithValue(store),
       notificationServiceProvider.overrideWithValue(FakeNotifications()),
+      bankBridgeProvider.overrideWithValue(bank ?? FakeBankBridge()),
       packageInfoProvider.overrideWith(
         (Ref ref) async => PackageInfo(
           appName: 'Gəlir-Çıxar',

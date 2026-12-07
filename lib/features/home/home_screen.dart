@@ -13,6 +13,7 @@ import '../../core/widgets.dart';
 import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../accounts/monthly_check.dart';
+import '../bank_notify/bank_controller.dart';
 import '../settings/exchange_rates_screen.dart';
 import '../settings/rate_sync_controller.dart';
 import '../settings/settings_controller.dart';
@@ -109,6 +110,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       transactionsProvider(_recentFilter),
     );
     final DateTime now = DateTime.now();
+    final int pending = ref.watch(bankProvider.select((BankState s) => s.pendingCount));
     final String date = DateFormat('EEEE, d MMMM', lang).format(now);
 
     Widget section(Widget child, int index) => SliverPadding(
@@ -151,6 +153,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               sliver: SliverToBoxAdapter(child: StaggerIn(index: 0, child: HomeCardCarousel())),
             ),
             if (ref.watch(monthlyCheckProvider).isDue(now)) section(const _MonthlyCheckCard(), 1),
+            if (pending > 0)
+              section(
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    leading: const Icon(Icons.pending_actions),
+                    title: Text(l.bankPending),
+                    subtitle: Text(l.bankPendingCount(pending)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(Routes.bankPending),
+                  ),
+                ),
+                1,
+              ),
             section(const MonthStrip(), 1),
             section(const WeekCard(), 1),
             // Budgets switched off: the card goes and the rest moves up.

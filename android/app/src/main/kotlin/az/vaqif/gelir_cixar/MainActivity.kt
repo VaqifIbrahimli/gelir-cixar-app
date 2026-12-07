@@ -1,7 +1,10 @@
 package az.vaqif.gelir_cixar
 
 import android.app.KeyguardManager
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -11,6 +14,8 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.security.keystore.UserNotAuthenticatedException
+import android.provider.Settings
+import android.service.notification.NotificationListenerService
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -76,6 +81,55 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
 
+        // Bank-notification reading (lib/features/bank_notify/bank_bridge.dart).
+        val bank = BankNotificationStore(this)
+        MethodChannel(messenger, BANK_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "status" -> {
+                            val granted = hasListenerAccess()
+                            // Some vendors drop the binding; ask for it again.
+                            if (granted && bank.enabled) {
+                                NotificationListenerService.requestRebind(listenerName())
+                            }
+                            result.success(mapOf("enabled" to bank.enabled, "access" to granted))
+                        }
+                        "setEnabled" -> {
+                            bank.setEnabled(call.arguments as? Boolean == true)
+                            result.success(null)
+                        }
+                        "apps" -> result.success(bank.apps())
+                        "setAllowed" -> {
+                            bank.setAllowed(call.argument<String>("package")!!, call.argument<Boolean>("allowed")!!)
+                            result.success(null)
+                        }
+                        "items" -> result.success(bank.items(System.currentTimeMillis()))
+                        "remove" -> {
+                            bank.remove(call.arguments as String)
+                            result.success(null)
+                        }
+                        "openAccessSettings" -> {
+                            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                            result.success(null)
+                        }
+                        "openAppSettings" -> {
+                            startActivity(
+                                Intent(
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.fromParts("package", packageName, null),
+                                ),
+                            )
+                            result.success(null)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (e: Exception) {
+                    // No exception text: it could quote stored content.
+                    result.error("bank", null, null)
+                }
+            }
+
         // Biometric-enrollment tripwire (lib/features/lock/biometric_key.dart).
         MethodChannel(messenger, KEYSTORE_CHANNEL)
             .setMethodCallHandler { call, result ->
@@ -107,6 +161,13 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
     }
+
+    private fun listenerName() = ComponentName(this, BankNotificationListener::class.java)
+
+    private fun hasListenerAccess(): Boolean =
+        Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
+            ?.split(':')
+            ?.any { ComponentName.unflattenFromString(it) == listenerName() } == true
 
     private fun isDeviceSecure(): Boolean =
         (getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isDeviceSecure
@@ -190,6 +251,7 @@ class MainActivity : FlutterFragmentActivity() {
     private companion object {
         const val CHANNEL = "az.vaqif.gelir_cixar/window"
         const val KEYSTORE_CHANNEL = "az.vaqif.gelir_cixar/keystore"
+        const val BANK_CHANNEL = "az.vaqif.gelir_cixar/bank"
         const val ANDROID_KEYSTORE = "AndroidKeyStore"
         const val BIO_KEY_ALIAS = "gelir_cixar.biometric_enrollment"
     }

@@ -17,6 +17,9 @@
 # flutter_secure_storage: Keystore / cipher classes looked up by name.
 -keep class com.it_nomads.fluttersecurestorage.** { *; }
 
+# Bank-notification reading: the system creates the listener by name.
+-keep class az.vaqif.gelir_cixar.BankNotificationListener { *; }
+
 # Flutter deferred components are not used; silence Play Core references.
 -dontwarn com.google.android.play.core.**
 

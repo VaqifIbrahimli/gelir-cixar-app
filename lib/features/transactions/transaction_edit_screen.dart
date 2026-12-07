@@ -18,6 +18,41 @@ import 'amount_calc.dart';
 import 'widgets/amount_keypad.dart';
 import 'widgets/route_sheets.dart';
 
+/// Values for a new transaction proposed from a bank notification.
+class TxPrefill {
+  const TxPrefill({
+    required this.type,
+    required this.date,
+    required this.onSaved,
+    this.accountId,
+    this.toAccountId,
+    this.categoryId,
+    this.transportMode,
+    this.routeCode,
+    this.amount,
+    this.currency,
+    this.note = '',
+  });
+
+  final TxType type;
+
+  /// For a transfer the source; left empty rather than guessed.
+  final int? accountId;
+  final int? toAccountId;
+  final int? categoryId;
+  final TransportMode? transportMode;
+  final String? routeCode;
+
+  /// Minor units in [currency]; both null when not recognised.
+  final int? amount;
+  final String? currency;
+  final String note;
+  final DateTime date;
+
+  /// Called once the transaction is stored, never when the editor is closed.
+  final Future<void> Function() onSaved;
+}
+
 /// Add / edit a transaction (DESIGN.md §6.5, §7.4).
 class TransactionEditScreen extends ConsumerStatefulWidget {
   const TransactionEditScreen({
@@ -26,6 +61,7 @@ class TransactionEditScreen extends ConsumerStatefulWidget {
     this.initialType = TxType.expense,
     this.initialAccountId,
     this.duplicateOf,
+    this.prefill,
   });
 
   final int? transactionId;
@@ -36,6 +72,8 @@ class TransactionEditScreen extends ConsumerStatefulWidget {
 
   /// "Təkrarla": a new transaction with every field of this one, dated now.
   final int? duplicateOf;
+
+  final TxPrefill? prefill;
 
   bool get isEdit => transactionId != null;
 
@@ -82,6 +120,18 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
   @override
   void initState() {
     super.initState();
+    final TxPrefill? p = widget.prefill;
+    if (p != null) {
+      _type = p.type;
+      _accountId = p.accountId;
+      _toAccountId = p.toAccountId;
+      _categoryId = p.categoryId;
+      _mode = p.transportMode;
+      _routeCode = p.routeCode;
+      if (p.amount != null) _amount = AmountCalc.fromMinor(p.amount!);
+      _date = p.date;
+      _note = p.note;
+    }
     if (widget.isEdit || widget.duplicateOf != null) {
       _loading = true;
       _load();
@@ -165,8 +215,13 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
 
   bool get _showTransport => _type == TxType.expense && (_categoryById(_categoryId)?.isTransport ?? false);
 
-  /// Writes fare × trips into the keypad unless the amount was typed.
-  void _applyFill(FareAutoFill f) {
+  /// Writes fare × trips into the keypad unless the amount was typed. A bank
+  /// amount is only replaced when the user asks for the fare ([force]).
+  void _applyFill(FareAutoFill f, {bool force = false}) {
+    if (!force && widget.prefill?.amount != null) {
+      _fill = f.typed();
+      return;
+    }
     _fill = f;
     final int? a = f.amount;
     if (a != null) {
@@ -257,6 +312,8 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
   /// Explicit choice, or the first active account.
   int? get _effectiveAccountId {
     if (_accountId != null) return _accountId;
+    // The source of a proposed own-account transfer is the user's choice.
+    if (widget.prefill?.type == TxType.transfer) return null;
     return _allAccounts.where((Account a) => !a.isArchived).firstOrNull?.id;
   }
 
@@ -322,6 +379,16 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
     }
     final int? accountId = _effectiveAccountId;
     if (accountId == null) return _fail(l.selectAccount);
+    // A bank amount in another currency is never booked as it stands.
+    final TxPrefill? p = widget.prefill;
+    if (p?.currency != null && amount == p!.amount) {
+      for (final int? id in <int?>[accountId, if (_type == TxType.transfer) _toAccountId]) {
+        final String? code = _account(id)?.currency;
+        if (id != null && code != p.currency) {
+          return _fail(l.bankCurrencyMismatch(p.currency!, code ?? '?'));
+        }
+      }
+    }
 
     int? toAccountId;
     int? toAmount;
@@ -384,9 +451,11 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
           trips: trips,
         ));
       }
-    } finally {
+    } on Object {
       _saving = false;
+      rethrow;
     }
+    await widget.prefill?.onSaved();
     if (!mounted) return;
     // Runs before pop: `ref` is unusable once this screen is disposed.
     await checkBudgetAlerts(
@@ -426,9 +495,11 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
             date: _date,
             note: _note.trim(),
           );
-    } finally {
+    } on Object {
       _saving = false;
+      rethrow;
     }
+    await widget.prefill?.onSaved();
     AppHaptics.confirm();
     if (mounted) context.pop();
   }
@@ -698,6 +769,16 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
                 child: Column(
                   children: <Widget>[
                     _TypeSelector(type: _type, onChanged: _setType),
+                    if (widget.prefill?.amount != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.sm),
+                        child: Text(
+                          l.bankAmountHint(
+                            Fmt.money(widget.prefill!.amount!, widget.prefill!.currency!, lang),
+                          ),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
                     const SizedBox(height: AppSpacing.lg),
                     AnimatedBuilder(
                       animation: _shake,
@@ -749,7 +830,7 @@ class _TransactionEditScreenState extends ConsumerState<TransactionEditScreen>
                       _FareHint(
                         fill: _fill,
                         fareText: Fmt.money(_fill.fare!, Currency.azn.code, lang),
-                        onReset: () => setState(() => _applyFill(_fill.resetToFare())),
+                        onReset: () => setState(() => _applyFill(_fill.resetToFare(), force: true)),
                       ),
                     SizedBox(
                       height: 24,

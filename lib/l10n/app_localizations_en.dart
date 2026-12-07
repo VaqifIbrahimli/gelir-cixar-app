@@ -1846,4 +1846,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthlyCheckSkip => 'Skip this month';
+
+  @override
+  String get backupSaveToDevice => 'Save to phone';
+
+  @override
+  String get backupSaveToDeviceSubtitle =>
+      'You pick the folder, for example Downloads';
+
+  @override
+  String get backupShare => 'Share';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get bankNotifications => 'Bank notifications';
+
+  @override
+  String get bankNotificationsSubtitle =>
+      'Suggest transactions from notifications';
+
+  @override
+  String get bankExplain =>
+      'Notifications of the apps you choose are read and offered as transactions. Nothing is recorded until you confirm it. The text stays on this phone: it is not sent over the internet and is not part of backups. One-time, 3-D Secure, password and login code messages are not stored, and long numbers keep only their last 4 digits.';
+
+  @override
+  String get bankEnable => 'Read notifications';
+
+  @override
+  String get bankAccessGranted => 'Notification access granted';
+
+  @override
+  String get bankAccessMissing => 'Notification access not granted';
+
+  @override
+  String get bankOpenAccess =>
+      'Open the system \"Notification access\" setting';
+
+  @override
+  String get bankRestrictedHelp =>
+      'On Android 13 and later the access switch may be greyed out for an app installed from an APK. Open \"App info\", choose \"Allow restricted settings\" in the ⋮ menu, then grant access.';
+
+  @override
+  String get bankBatteryHelp =>
+      'On Xiaomi and some other phones, remove the battery restriction for this app and allow \"Autostart\", or notifications may be missed.';
+
+  @override
+  String get bankOpenAppInfo => 'App info';
+
+  @override
+  String get bankApps => 'Apps to read';
+
+  @override
+  String get bankAppsHint =>
+      'Tick only bank and payment apps. The text of unticked apps is not read.';
+
+  @override
+  String get bankAppsEmpty =>
+      'Nothing here yet. After access is granted, apps that post a notification appear here (name only). Notifications are collected from the moment you tick a bank app.';
+
+  @override
+  String get bankDefaultAccount => 'Default account';
+
+  @override
+  String get bankAccountAuto => 'Automatic (card last 4 and currency)';
+
+  @override
+  String get bankTurnOffTitle => 'Turn reading off?';
+
+  @override
+  String get bankTurnOffBody =>
+      'Pending notifications and your app selection will be deleted. You can also revoke the system access.';
+
+  @override
+  String get bankTurnOff => 'Turn off';
+
+  @override
+  String get bankPending => 'Waiting for confirmation';
+
+  @override
+  String get bankPendingEmpty => 'No notifications waiting';
+
+  @override
+  String bankPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notifications',
+      one: '1 notification',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankUnrecognised => 'Amount not recognised';
+
+  @override
+  String get bankNotTransaction => 'Not a transaction';
+
+  @override
+  String bankPossibleDouble(String app) {
+    return 'Possibly the same payment: $app';
+  }
+
+  @override
+  String get bankCopy => 'Copy text';
+
+  @override
+  String get bankCopied => 'Copied';
+
+  @override
+  String get bankShare => 'Share text';
+
+  @override
+  String get bankDismiss => 'Dismiss';
+
+  @override
+  String get bankChooseType => 'Income or expense?';
+
+  @override
+  String get bankChooseIncoming => 'Where is this money from?';
+
+  @override
+  String get bankOwnTransfer => 'Transfer between my accounts';
+
+  @override
+  String bankAmountHint(String amount) {
+    return 'Amount in the notification: $amount';
+  }
+
+  @override
+  String bankCurrencyMismatch(String from, String to) {
+    return 'Currencies differ: $from ≠ $to';
+  }
 }

@@ -3223,6 +3223,228 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu ay keç'**
   String get monthlyCheckSkip;
+
+  /// No description provided for @backupSaveToDevice.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefonda saxla'**
+  String get backupSaveToDevice;
+
+  /// No description provided for @backupSaveToDeviceSubtitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Qovluğu özünüz seçirsiniz, məsələn Yükləmələr'**
+  String get backupSaveToDeviceSubtitle;
+
+  /// No description provided for @backupShare.
+  ///
+  /// In az, this message translates to:
+  /// **'Paylaş'**
+  String get backupShare;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Ehtiyat nüsxə yadda saxlandı'**
+  String get backupSaved;
+
+  /// No description provided for @bankNotifications.
+  ///
+  /// In az, this message translates to:
+  /// **'Bank bildirişləri'**
+  String get bankNotifications;
+
+  /// No description provided for @bankNotificationsSubtitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişdən əməliyyat təklifi'**
+  String get bankNotificationsSubtitle;
+
+  /// No description provided for @bankExplain.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçdiyiniz tətbiqlərin bildirişləri oxunur və əməliyyat kimi təklif olunur. Siz təsdiqləməsəniz heç nə yazılmır. Mətn yalnız telefonda qalır, internetə göndərilmir və ehtiyat nüsxəyə düşmür. OTP, 3-D Secure, parol və giriş kodu mesajları saxlanılmır, uzun nömrələrin yalnız son 4 rəqəmi qalır.'**
+  String get bankExplain;
+
+  /// No description provided for @bankEnable.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişləri oxu'**
+  String get bankEnable;
+
+  /// No description provided for @bankAccessGranted.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş girişi verilib'**
+  String get bankAccessGranted;
+
+  /// No description provided for @bankAccessMissing.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş girişi verilməyib'**
+  String get bankAccessMissing;
+
+  /// No description provided for @bankOpenAccess.
+  ///
+  /// In az, this message translates to:
+  /// **'Sistemin \"Bildiriş girişi\" ayarını aç'**
+  String get bankOpenAccess;
+
+  /// No description provided for @bankRestrictedHelp.
+  ///
+  /// In az, this message translates to:
+  /// **'Android 13 və yuxarıda APK-dan quraşdırılmış tətbiq üçün keçid boz ola bilər. Onda \"Tətbiq məlumatı\" səhifəsində ⋮ menyusundan \"Məhdudlaşdırılmış ayarlara icazə ver\" seçin, sonra girişi verin.'**
+  String get bankRestrictedHelp;
+
+  /// No description provided for @bankBatteryHelp.
+  ///
+  /// In az, this message translates to:
+  /// **'Xiaomi və bəzi başqa telefonlarda bildirişlərin qaçmaması üçün tətbiqin batareya məhdudiyyətini götürün və \"Avtomatik başlama\"ya icazə verin.'**
+  String get bankBatteryHelp;
+
+  /// No description provided for @bankOpenAppInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiq məlumatı'**
+  String get bankOpenAppInfo;
+
+  /// No description provided for @bankApps.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxunan tətbiqlər'**
+  String get bankApps;
+
+  /// No description provided for @bankAppsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız bank və ödəniş tətbiqlərini işarələyin. İşarələnməmiş tətbiqlərin mətni oxunmur.'**
+  String get bankAppsHint;
+
+  /// No description provided for @bankAppsEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Siyahı hələ boşdur. Giriş verildikdən sonra bildiriş göndərən tətbiqlər burada görünəcək (yalnız adı). Bank tətbiqini işarələdikdən sonra gələn bildirişlər toplanacaq.'**
+  String get bankAppsEmpty;
+
+  /// No description provided for @bankDefaultAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Standart hesab'**
+  String get bankDefaultAccount;
+
+  /// No description provided for @bankAccountAuto.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomatik (kartın son 4 rəqəmi və valyuta)'**
+  String get bankAccountAuto;
+
+  /// No description provided for @bankTurnOffTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxuma söndürülsün?'**
+  String get bankTurnOffTitle;
+
+  /// No description provided for @bankTurnOffBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözləyən bildirişlər və tətbiq seçimi silinəcək. Sistem girişini ayrıca götürə bilərsiniz.'**
+  String get bankTurnOffBody;
+
+  /// No description provided for @bankTurnOff.
+  ///
+  /// In az, this message translates to:
+  /// **'Söndür'**
+  String get bankTurnOff;
+
+  /// No description provided for @bankPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiq gözləyir'**
+  String get bankPending;
+
+  /// No description provided for @bankPendingEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözləyən bildiriş yoxdur'**
+  String get bankPendingEmpty;
+
+  /// No description provided for @bankPendingCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} bildiriş'**
+  String bankPendingCount(int count);
+
+  /// No description provided for @bankUnrecognised.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğ tanınmadı'**
+  String get bankUnrecognised;
+
+  /// No description provided for @bankNotTransaction.
+  ///
+  /// In az, this message translates to:
+  /// **'Əməliyyat deyil'**
+  String get bankNotTransaction;
+
+  /// No description provided for @bankPossibleDouble.
+  ///
+  /// In az, this message translates to:
+  /// **'Ola bilsin, eyni ödənişdir: {app}'**
+  String bankPossibleDouble(String app);
+
+  /// No description provided for @bankCopy.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətni kopyala'**
+  String get bankCopy;
+
+  /// No description provided for @bankCopied.
+  ///
+  /// In az, this message translates to:
+  /// **'Kopyalandı'**
+  String get bankCopied;
+
+  /// No description provided for @bankShare.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətni paylaş'**
+  String get bankShare;
+
+  /// No description provided for @bankDismiss.
+  ///
+  /// In az, this message translates to:
+  /// **'Rədd et'**
+  String get bankDismiss;
+
+  /// No description provided for @bankChooseType.
+  ///
+  /// In az, this message translates to:
+  /// **'Gəlirdir, yoxsa xərc?'**
+  String get bankChooseType;
+
+  /// No description provided for @bankChooseIncoming.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu pul haradandır?'**
+  String get bankChooseIncoming;
+
+  /// No description provided for @bankOwnTransfer.
+  ///
+  /// In az, this message translates to:
+  /// **'Öz hesablarım arasında köçürmə'**
+  String get bankOwnTransfer;
+
+  /// No description provided for @bankAmountHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişdəki məbləğ: {amount}'**
+  String bankAmountHint(String amount);
+
+  /// No description provided for @bankCurrencyMismatch.
+  ///
+  /// In az, this message translates to:
+  /// **'Valyuta fərqlidir: {from} ≠ {to}'**
+  String bankCurrencyMismatch(String from, String to);
 }
 
 class _AppLocalizationsDelegate
